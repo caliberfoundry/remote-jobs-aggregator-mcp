@@ -82,3 +82,25 @@ Point Claude Desktop, Cursor, Windsurf, or any Streamable HTTP MCP client at:
 - **How does deduplication work?** Jobs sharing normalized company + role title across multiple boards merge into one canonical record with `sources[]`.
 - **Local CLI Skill ($15.00 on Agensi):** [https://www.agensi.io/skills/remote-jobs-aggregator-intel](https://www.agensi.io/skills/remote-jobs-aggregator-intel)
 - **Full Caliber Foundry MCP Catalog:** [https://caliberfoundry.com/mcp/](https://caliberfoundry.com/mcp/)
+
+## Self-Hosted & Local stdio Mode (Glama / Claude Desktop / Cursor)
+
+Running without Apify runtime environment variables automatically starts standard MCP `stdio` transport:
+
+```json
+{
+  "mcpServers": {
+    "remote-jobs-aggregator-mcp": {
+      "command": "node",
+      "args": ["dist/src/main.js", "--stdio"]
+    }
+  }
+}
+```
+
+Or run via Docker directly over `stdio` or standalone HTTP (`--http`, `PORT=8080`):
+
+```bash
+docker build -t caliberfoundry/remote-jobs-aggregator-mcp .
+docker run -i --rm caliberfoundry/remote-jobs-aggregator-mcp
+```
