@@ -1,5 +1,7 @@
 # Remote Jobs Aggregator & Salary Intel (Batch + Standby MCP)
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/caliberfoundry-remote-jobs-aggregator-mcp-neaujj?v=a87a0f3d14b84256b947271ad02a231d)](https://m8ven.ai/mcp/caliberfoundry/remote-jobs-aggregator-mcp?s=readme)
+
 Aggregate, deduplicate, and normalize remote job listings from **6 live public remote job boards** in a single fast HTTP run — no browser overhead, no proxies required.
 
 Built by **Caliber Foundry** (`https://caliberfoundry.com/`). Works both as a scheduled **Apify Batch Actor** and as a real-time **Apify Server Actor (`/mcp`)** via `https://caliberfoundry--remote-jobs-aggregator-mcp.apify.actor/mcp`.
