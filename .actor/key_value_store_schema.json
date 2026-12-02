@@ -1,0 +1,23 @@
+{
+  "actorKeyValueStoreSchemaVersion": 1,
+  "title": "Remote Jobs Aggregator Key-Value Store",
+  "description": "Stores batch run summary and source health diagnostics.",
+  "collections": {
+    "summary": {
+      "title": "Run Summary",
+      "description": "Batch job aggregation summary including source counts and salary benchmark.",
+      "key": "SUMMARY",
+      "contentTypes": ["application/json"],
+      "jsonSchema": {
+        "type": "object",
+        "properties": {
+          "exported": { "type": "integer" },
+          "totalFetched": { "type": "integer" },
+          "uniqueCount": { "type": "integer" },
+          "stoppedByBudget": { "type": "boolean" }
+        },
+        "required": ["exported", "totalFetched", "uniqueCount", "stoppedByBudget"]
+      }
+    }
+  }
+}

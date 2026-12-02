@@ -1,0 +1,59 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "dedupKey": { "type": "string" },
+      "title": { "type": "string" },
+      "company": { "type": "string" },
+      "primarySource": { "type": "string" },
+      "sources": { "type": "array" },
+      "sourceUrl": { "type": "string" },
+      "applyUrl": { "type": "string" },
+      "location": { "type": "string" },
+      "jobType": { "type": "string" },
+      "category": { "type": "string" },
+      "salaryRaw": { "type": ["string", "null"] },
+      "salaryMinUsd": { "type": ["integer", "null"] },
+      "salaryMaxUsd": { "type": ["integer", "null"] },
+      "techStack": { "type": "array" },
+      "tags": { "type": "array" },
+      "publishedAt": { "type": "string" },
+      "scrapedAt": { "type": "string" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Remote Jobs & Salary Overview",
+      "transformation": {
+        "fields": [
+          "title",
+          "company",
+          "primarySource",
+          "salaryMinUsd",
+          "salaryMaxUsd",
+          "location",
+          "jobType",
+          "techStack",
+          "publishedAt",
+          "sourceUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": { "label": "Role", "format": "text" },
+          "company": { "label": "Company", "format": "text" },
+          "primarySource": { "label": "Board", "format": "text" },
+          "salaryMinUsd": { "label": "Min USD/yr", "format": "number" },
+          "salaryMaxUsd": { "label": "Max USD/yr", "format": "number" },
+          "location": { "label": "Region", "format": "text" },
+          "jobType": { "label": "Type", "format": "text" },
+          "techStack": { "label": "Detected Stack", "format": "array" },
+          "publishedAt": { "label": "Published", "format": "date" },
+          "sourceUrl": { "label": "Listing URL", "format": "link" }
+        }
+      }
+    }
+  }
+}

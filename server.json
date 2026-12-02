@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.caliberfoundry/remote-jobs-aggregator-mcp",
+  "title": "Remote Jobs Aggregator & Salary Intel",
+  "description": "Search, deduplicate, and benchmark salaries across 6 remote job boards (Remotive, Himalayas, Arbeitnow, Jobicy, RemoteOK, WeWorkRemotely).",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/caliberfoundry/remote-jobs-aggregator-mcp",
+  "repository": {
+    "url": "https://github.com/caliberfoundry/remote-jobs-aggregator-mcp",
+    "source": "github",
+    "id": "1480402508"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://caliberfoundry--remote-jobs-aggregator-mcp.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token prefixed with Bearer (e.g. Bearer apify_api_...)",
+          "value": "Bearer {apify_api_token}",
+          "isRequired": true,
+          "isSecret": true,
+          "variables": {
+            "apify_api_token": {
+              "description": "Your Apify API token from https://console.apify.com/settings/integrations",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

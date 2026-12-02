@@ -1,0 +1,65 @@
+{
+  "title": "Remote Jobs Aggregator & Salary Intel Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "query": {
+      "title": "Role, Keyword, or Skill Filter",
+      "type": "string",
+      "description": "Filter jobs by title, stack, company, or tag (for example typescript, python, security, devops). Leave empty to return the newest jobs across boards.",
+      "editor": "textfield",
+      "default": "typescript",
+      "prefill": "typescript"
+    },
+    "boards": {
+      "title": "Job Boards to Query",
+      "type": "array",
+      "description": "Public remote job sources to query in parallel (remotive, himalayas, arbeitnow, jobicy, remoteok, wwr).",
+      "editor": "stringList",
+      "default": ["remotive", "himalayas", "arbeitnow", "jobicy", "remoteok", "wwr"],
+      "prefill": ["remotive", "himalayas", "arbeitnow", "jobicy", "remoteok", "wwr"]
+    },
+    "category": {
+      "title": "Category or Tag Filter",
+      "type": "string",
+      "description": "Optional department or category filter (e.g. Software Development, Engineering, DevOps, Product, Marketing).",
+      "editor": "textfield"
+    },
+    "location": {
+      "title": "Location / Region Filter",
+      "type": "string",
+      "description": "Optional location or timezone filter (e.g. Worldwide, USA, Europe, EMEA).",
+      "editor": "textfield"
+    },
+    "minSalaryUsd": {
+      "title": "Minimum Normalized Annual Salary (USD)",
+      "type": "integer",
+      "description": "Optional floor on annualized USD salary (excludes jobs without salary or below threshold).",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "deduplicate": {
+      "title": "Deduplicate Cross-Board Listings",
+      "type": "boolean",
+      "description": "Collapse duplicate roles posted across multiple job boards into a single record listing all discovered sources.",
+      "default": true
+    },
+    "maxJobs": {
+      "title": "Maximum Unique Jobs to Return",
+      "type": "integer",
+      "description": "Maximum number of jobs to push to Dataset (charged at $0.0025 per unique job).",
+      "default": 25,
+      "prefill": 25,
+      "minimum": 1,
+      "maximum": 500
+    },
+    "timeoutMs": {
+      "title": "Per-Board HTTP Timeout (ms)",
+      "type": "integer",
+      "description": "Timeout per upstream API/RSS request in milliseconds.",
+      "default": 10000,
+      "minimum": 1000,
+      "maximum": 30000
+    }
+  }
+}
