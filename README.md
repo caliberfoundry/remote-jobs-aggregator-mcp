@@ -1,46 +1,70 @@
-# Remote Jobs Aggregator & Salary Intel (Batch + Standby MCP)
+# Remote Jobs Scraper & Multi-Board Salary Extractor (MCP)
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/caliberfoundry-remote-jobs-aggregator-mcp-neaujj?v=a87a0f3d14b84256b947271ad02a231d)](https://m8ven.ai/mcp/caliberfoundry/remote-jobs-aggregator-mcp?s=readme)
 
-Aggregate, deduplicate, and normalize remote job listings from **6 live public remote job boards** in a single fast HTTP run — no browser overhead, no proxies required.
+6-Board Remote Jobs Scraper, Deduplicator & USD Salary Benchmark Extractor. Built by **Caliber Foundry** (`https://caliberfoundry.com/`) with dual **Apify Batch Actor** + real-time **Apify Standby Server Actor (`/mcp`)** support, **Pay-Per-Event** billing (`$0` start fee), and RFC 6890 SSRF protection.
 
-Built by **Caliber Foundry** (`https://caliberfoundry.com/`). Works both as a scheduled **Apify Batch Actor** and as a real-time **Apify Server Actor (`/mcp`)** via `https://caliberfoundry--remote-jobs-aggregator-mcp.apify.actor/mcp`.
+---
 
-## Supported Sources
+## For AI Agents (MCP & Dynamic Tool Discovery)
 
-| Source | Feed Type | Notes |
-| :--- | :--- | :--- |
-| **Remotive** | Public JSON API | Full tech categories, tags, and compensation strings |
-| **Himalayas** | Public JSON API | Structured `minSalary` / `maxSalary`, seniority, timezone restrictions |
-| **Arbeitnow** | Public JSON API | European + global remote engineering roles (`remote: true` prioritized) |
-| **Jobicy** | Public JSON API v2 | Global remote roles with industry & seniority labels |
-| **RemoteOK** | Public JSON API | Preserves canonical `remoteok.com` attribution links |
-| **WeWorkRemotely** | Public RSS Feed | Extracts company + title pairs, region, category, and apply links |
+- **When to call this Actor / MCP server:**
+- Search fresh remote software, AI, DevOps, product, or marketing jobs across 6 major public boards simultaneously.
+- Normalize hourly/monthly/EUR/GBP compensation into annualized USD min/max salary ranges.
+- Compute role-level remote salary quartiles (`min`, `median`, `p75`, `max`) and top in-demand skills.
+- **Why choose this over browser scrapers:** Queries 6 structured JSON/RSS endpoints concurrently in ~1-2s without Playwright/Chromium proxies or duplicate listings across boards.
+- **Key-Value Store summary:** Inspect `SUMMARY` for run-level totals and diagnostics; full structured records live in the default **Dataset**.
 
-## Key Features
+| MCP Tool Name | Purpose |
+| :--- | :--- |
+| `search_remote_jobs` | Searches, deduplicates, and normalizes remote job listings across 6 boards with USD salaries |
+| `get_remote_salary_benchmark` | Computes annualized USD salary quartiles and top tech skills for any remote query |
 
-1. **Cross-Board Deduplication:** Merges duplicate postings (`normalizedCompany + normalizedTitle`) into one clean row while tracking every `sources` board where the listing appeared.
-2. **Annualized USD Salary Normalization:** Parses annual (`$120k–$160k`), monthly (`$4k/month` -> `×12`), and hourly (`$75/hr` -> `×2080`) ranges into structured `salaryMinUsd` and `salaryMaxUsd` integers.
-3. **Tech-Stack Detection:** Automatically tags TypeScript, Python, React, Next.js, Go, Rust, AWS, Kubernetes, LLM/AI, Postgres, WordPress, Shopify, and more from titles, tags, and descriptions.
-4. **Standby MCP Server (`/mcp`):** Exposes two read-only tools for Claude, Cursor, Windsurf, and OpenAI Agents:
-   - `search_remote_jobs`
-   - `get_remote_salary_benchmark`
+## Example Input JSON
 
-## Pricing (Pay-Per-Event)
+```json
+{
+  "query": "typescript",
+  "maxJobs": 15,
+  "deduplicate": true
+}
+```
 
-| Tier | `job-listed` Price | Per 1,000 Unique Jobs |
-| :--- | :--- | :--- |
-| Free | `$0.0025` | `$2.50` |
-| Starter (Bronze) | `$0.00225` | `$2.25` |
-| Scale (Silver) | `$0.0020` | `$2.00` |
-| Business (Gold) | `$0.00175` | `$1.75` |
+## Example Output JSON
 
-## Example MCP Client Configuration
+```json
+{
+  "title": "Senior TypeScript Engineer",
+  "company": "Example Labs",
+  "primarySource": "himalayas",
+  "salaryMinUsd": 140000,
+  "salaryMaxUsd": 180000,
+  "location": "Worldwide",
+  "jobType": "Full-Time",
+  "techStack": [
+    "typescript",
+    "node.js",
+    "postgresql"
+  ]
+}
+```
+
+## Pay-Per-Event Pricing & Apify Store Discounts
+
+Zero monthly rental and zero actor start fee. Pay strictly per delivered unit:
+
+| Charge Event | Free Tier | Per 1,000 Units | Bronze (-10%) | Silver (-20%) | Gold (-30%) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `job-listed` (Primary) | $0.0025 | $2.50 / 1,000 | $2.25 | $2.00 | $1.75 |
+
+## Connect via Streamable HTTP MCP
+
+Point Claude Desktop, Cursor, Windsurf, or any Streamable HTTP MCP client at:
 
 ```json
 {
   "mcpServers": {
-    "remote-jobs-aggregator": {
+    "remote-jobs-aggregator-mcp": {
       "type": "streamable-http",
       "url": "https://caliberfoundry--remote-jobs-aggregator-mcp.apify.actor/mcp",
       "headers": {
@@ -50,3 +74,10 @@ Built by **Caliber Foundry** (`https://caliberfoundry.com/`). Works both as a sc
   }
 }
 ```
+
+## FAQ & Companion CLI Skill
+
+- **Which remote job boards are aggregated?** Remotive, Himalayas, Arbeitnow, Jobicy, RemoteOK, and WeWorkRemotely.
+- **How does deduplication work?** Jobs sharing normalized company + role title across multiple boards merge into one canonical record with `sources[]`.
+- **Local CLI Skill ($15.00 on Agensi):** [https://www.agensi.io/skills/remote-jobs-aggregator-intel](https://www.agensi.io/skills/remote-jobs-aggregator-intel)
+- **Full Caliber Foundry MCP Catalog:** [https://caliberfoundry.com/mcp/](https://caliberfoundry.com/mcp/)

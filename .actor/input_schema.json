@@ -6,7 +6,7 @@
     "query": {
       "title": "Role, Keyword, or Skill Filter",
       "type": "string",
-      "description": "Filter jobs by title, stack, company, or tag (for example typescript, python, security, devops). Leave empty to return the newest jobs across boards.",
+      "description": "Keyword, role, or tech skill query (e.g. \"typescript\", \"ai engineer\", \"devops\"). Leave empty for latest jobs.",
       "editor": "textfield",
       "default": "typescript",
       "prefill": "typescript"
@@ -14,40 +14,54 @@
     "boards": {
       "title": "Job Boards to Query",
       "type": "array",
-      "description": "Public remote job sources to query in parallel (remotive, himalayas, arbeitnow, jobicy, remoteok, wwr).",
+      "description": "Subset of remote boards to query: remotive, himalayas, arbeitnow, jobicy, remoteok, weworkremotely.",
       "editor": "stringList",
-      "default": ["remotive", "himalayas", "arbeitnow", "jobicy", "remoteok", "wwr"],
-      "prefill": ["remotive", "himalayas", "arbeitnow", "jobicy", "remoteok", "wwr"]
+      "default": [
+        "remotive",
+        "himalayas",
+        "arbeitnow",
+        "jobicy",
+        "remoteok",
+        "wwr"
+      ],
+      "prefill": [
+        "remotive",
+        "himalayas",
+        "arbeitnow",
+        "jobicy",
+        "remoteok",
+        "wwr"
+      ]
     },
     "category": {
       "title": "Category or Tag Filter",
       "type": "string",
-      "description": "Optional department or category filter (e.g. Software Development, Engineering, DevOps, Product, Marketing).",
+      "description": "Optional role department or category filter (e.g. Software Development, Data, Product).",
       "editor": "textfield"
     },
     "location": {
       "title": "Location / Region Filter",
       "type": "string",
-      "description": "Optional location or timezone filter (e.g. Worldwide, USA, Europe, EMEA).",
+      "description": "Optional region filter (e.g. Worldwide, Europe, USA, North America).",
       "editor": "textfield"
     },
     "minSalaryUsd": {
       "title": "Minimum Normalized Annual Salary (USD)",
       "type": "integer",
-      "description": "Optional floor on annualized USD salary (excludes jobs without salary or below threshold).",
+      "description": "Minimum annualized USD salary threshold to filter listings.",
       "minimum": 0,
       "maximum": 1000000
     },
     "deduplicate": {
       "title": "Deduplicate Cross-Board Listings",
       "type": "boolean",
-      "description": "Collapse duplicate roles posted across multiple job boards into a single record listing all discovered sources.",
+      "description": "Merge duplicate listings posted across multiple job boards into a single record (recommended: true).",
       "default": true
     },
     "maxJobs": {
       "title": "Maximum Unique Jobs to Return",
       "type": "integer",
-      "description": "Maximum number of jobs to push to Dataset (charged at $0.0025 per unique job).",
+      "description": "Maximum unique normalized job records to return per run (1-200).",
       "default": 25,
       "prefill": 25,
       "minimum": 1,
@@ -56,7 +70,7 @@
     "timeoutMs": {
       "title": "Per-Board HTTP Timeout (ms)",
       "type": "integer",
-      "description": "Timeout per upstream API/RSS request in milliseconds.",
+      "description": "Per-board fetch timeout in milliseconds (1000-30000).",
       "default": 10000,
       "minimum": 1000,
       "maximum": 30000

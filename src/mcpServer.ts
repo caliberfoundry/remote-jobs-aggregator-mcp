@@ -20,7 +20,7 @@ export function createRemoteJobsMcpServer(options?: McpServerOptions): McpServer
     'search_remote_jobs',
     {
       title: 'Search Remote Jobs Across 6 Boards',
-      description: 'Searches, deduplicates, and normalizes remote jobs across Remotive, Himalayas, Arbeitnow, Jobicy, RemoteOK, and WeWorkRemotely.',
+      description: 'Use when searching current remote job openings or sourcing candidate market leads. Fetches, deduplicates, and normalizes postings across Remotive, Himalayas, Arbeitnow, Jobicy, RemoteOK, and WeWorkRemotely with annualized USD salary ranges.',
       inputSchema: {
         query: z.string().optional().describe('Keyword, role, or stack filter (e.g. typescript, python, security).'),
         category: z.string().optional().describe('Optional department/category filter.'),
@@ -58,7 +58,7 @@ export function createRemoteJobsMcpServer(options?: McpServerOptions): McpServer
     'get_remote_salary_benchmark',
     {
       title: 'Benchmark Remote Salaries & Tech Stack Demand',
-      description: 'Computes annualized USD salary quartiles (min, median, p75, max) and top tech skills for a remote role query.',
+      description: 'Use when estimating remote compensation bands. Samples live job postings for a role or stack query and returns annualized USD salary quartiles (min, median, p75, max) plus top extracted skills.',
       inputSchema: {
         query: z.string().min(1).describe('Role or stack query to benchmark (e.g. typescript, devops, python).'),
         maxSampleSize: z.number().int().min(10).max(200).optional().default(60).describe('Max jobs to include in benchmark.'),

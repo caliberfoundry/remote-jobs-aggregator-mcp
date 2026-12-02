@@ -1,8 +1,8 @@
 {
   "actorSpecification": 1,
   "name": "remote-jobs-aggregator-mcp",
-  "title": "Remote Jobs Aggregator & Salary Intel",
-  "description": "Aggregates, deduplicates, and normalizes remote jobs from 6 public APIs/feeds (Remotive, Himalayas, Arbeitnow, Jobicy, RemoteOK, WeWorkRemotely) with USD salary benchmarks and Standby /mcp support.",
+  "title": "Remote Jobs Scraper & Multi-Board Salary Extractor (MCP)",
+  "description": "Scrape, deduplicate, and normalize remote tech jobs across Remotive, Arbeitnow, Himalayas, Jobicy, RemoteOK, and WeWorkRemotely with annualized USD salary normalization and tech-stack tags. Zero browser, Standby /mcp.",
   "version": "1.0",
   "buildTag": "latest",
   "usesStandbyMode": true,
