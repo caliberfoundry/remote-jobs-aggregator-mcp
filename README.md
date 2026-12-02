@@ -1,6 +1,7 @@
 # Remote Jobs Scraper & Multi-Board Salary Extractor (MCP)
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/caliberfoundry-remote-jobs-aggregator-mcp-neaujj?v=a87a0f3d14b84256b947271ad02a231d)](https://m8ven.ai/mcp/caliberfoundry/remote-jobs-aggregator-mcp?s=readme)
+[![caliberfoundry/remote-jobs-aggregator-mcp MCP server](https://glama.ai/mcp/servers/caliberfoundry/remote-jobs-aggregator-mcp/badges/score.svg)](https://glama.ai/mcp/servers/caliberfoundry/remote-jobs-aggregator-mcp)
 
 6-Board Remote Jobs Scraper, Deduplicator & USD Salary Benchmark Extractor. Built by **Caliber Foundry** (`https://caliberfoundry.com/`) with dual **Apify Batch Actor** + real-time **Apify Standby Server Actor (`/mcp`)** support, **Pay-Per-Event** billing (`$0` start fee), and RFC 6890 SSRF protection.
 
